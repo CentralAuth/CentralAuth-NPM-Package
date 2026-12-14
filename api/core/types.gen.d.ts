@@ -61,7 +61,7 @@ export interface Config {
     requestValidator?: (data: unknown) => Promise<unknown>;
     /**
      * A function transforming response data before it's returned. This is useful
-     * for post-processing data, e.g., converting ISO strings into Date objects.
+     * for post-processing data, e.g. converting ISO strings into Date objects.
      */
     responseTransformer?: (data: unknown) => Promise<unknown>;
     /**
@@ -70,11 +70,6 @@ export interface Config {
      * the transformers and returned to the user.
      */
     responseValidator?: (data: unknown) => Promise<unknown>;
-}
-/**
- * Arbitrary metadata passed through the `meta` request option.
- */
-export interface ClientMeta {
 }
 type IsExactlyNeverOrNeverUndefined<T> = [T] extends [never] ? true : [T] extends [never | undefined] ? [undefined] extends [T] ? false : true : false;
 export type OmitNever<T extends Record<string, unknown>> = {

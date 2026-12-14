@@ -6,7 +6,7 @@ const extraPrefixesMap = {
     $query_: 'query',
 };
 const extraPrefixes = Object.entries(extraPrefixesMap);
-function buildKeyMap(fields, map) {
+const buildKeyMap = (fields, map) => {
     if (!map) {
         map = new Map();
     }
@@ -29,31 +29,22 @@ function buildKeyMap(fields, map) {
         }
     }
     return map;
-}
-function stripEmptySlots(params) {
+};
+const stripEmptySlots = (params) => {
     for (const [slot, value] of Object.entries(params)) {
-        if (slot === 'body')
-            continue;
-        if (value && typeof value === 'object' && !Array.isArray(value) && !Object.keys(value).length) {
+        if (value && typeof value === 'object' && !Object.keys(value).length) {
             delete params[slot];
         }
     }
-}
-export function buildClientParams(args, fields) {
+};
+export const buildClientParams = (args, fields) => {
     const params = {
-        headers: Object.create(null),
-        path: Object.create(null),
-        query: Object.create(null),
+        body: {},
+        headers: {},
+        path: {},
+        query: {},
     };
     const map = buildKeyMap(fields);
-    function writeSlot(slot, key, value) {
-        let record = params[slot];
-        if (record === undefined) {
-            record = Object.create(null);
-            params[slot] = record;
-        }
-        record[key] = value;
-    }
     let config;
     for (const [index, arg] of args.entries()) {
         if (fields[index]) {
@@ -67,7 +58,7 @@ export function buildClientParams(args, fields) {
                 const field = map.get(config.key);
                 const name = field.map || config.key;
                 if (field.in) {
-                    writeSlot(field.in, name, arg);
+                    params[field.in][name] = arg;
                 }
             }
             else {
@@ -80,7 +71,7 @@ export function buildClientParams(args, fields) {
                 if (field) {
                     if (field.in) {
                         const name = field.map || key;
-                        writeSlot(field.in, name, value);
+                        params[field.in][name] = value;
                     }
                     else {
                         params[field.map] = value;
@@ -90,12 +81,12 @@ export function buildClientParams(args, fields) {
                     const extra = extraPrefixes.find(([prefix]) => key.startsWith(prefix));
                     if (extra) {
                         const [prefix, slot] = extra;
-                        writeSlot(slot, key.slice(prefix.length), value);
+                        params[slot][key.slice(prefix.length)] = value;
                     }
                     else if ('allowExtra' in config && config.allowExtra) {
                         for (const [slot, allowed] of Object.entries(config.allowExtra)) {
                             if (allowed) {
-                                writeSlot(slot, key, value);
+                                params[slot][key] = value;
                                 break;
                             }
                         }
@@ -106,5 +97,5 @@ export function buildClientParams(args, fields) {
     }
     stripEmptySlots(params);
     return params;
-}
+};
 //# sourceMappingURL=params.gen.js.map

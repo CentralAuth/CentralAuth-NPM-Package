@@ -13,7 +13,7 @@ export type InvitedUser = {
     readonly created?: string;
     readonly updated?: string;
     role: {
-        readonly id?: 'Admin' | 'OrganizationAdmin' | 'FinancialAdmin' | 'UserAdmin';
+        id?: 'Admin' | 'OrganizationAdmin' | 'FinancialAdmin' | 'UserAdmin';
         name: string;
     };
 };
@@ -227,10 +227,10 @@ export type Tenant = {
 };
 
 export type Role = {
-    readonly id?: 'Admin' | 'OrganizationAdmin' | 'FinancialAdmin' | 'UserAdmin';
+    id?: 'Admin' | 'OrganizationAdmin' | 'FinancialAdmin' | 'UserAdmin';
     name: string;
     permissions: Array<{
-        readonly id?: 'updateTenant' | 'deleteTenant' | 'createOrganization' | 'updateOrganization' | 'deleteOrganization' | 'manageBilling' | 'createUser' | 'updateUser' | 'deleteUser' | 'viewAllUsers';
+        id?: 'updateTenant' | 'deleteTenant' | 'createOrganization' | 'updateOrganization' | 'deleteOrganization' | 'manageBilling' | 'createUser' | 'updateUser' | 'deleteUser' | 'viewAllUsers';
         name?: string;
     }>;
 };
@@ -244,11 +244,11 @@ export type TenantData = {
     /**
      * The tier of the tenant, used for billing and feature access
      */
-    readonly tier: 'free' | 'basic' | 'pro' | 'enterprise';
+    tier: 'free' | 'basic' | 'pro' | 'enterprise';
     /**
      * The tier to be set at the start of the next billing period
      */
-    readonly nextTier?: 'free' | 'basic' | 'pro' | 'enterprise' | null;
+    nextTier?: 'free' | 'basic' | 'pro' | 'enterprise' | null;
     /**
      * Custom subscription discount percentage for the tenant
      */
@@ -324,11 +324,11 @@ export type Invoice = {
     /**
      * The tier of the tenant for this invoice
      */
-    readonly tier: 'free' | 'basic' | 'pro' | 'enterprise';
+    tier: 'free' | 'basic' | 'pro' | 'enterprise';
     /**
      * The currency of the invoice
      */
-    readonly currency: 'EUR' | 'USD' | 'GBP' | 'JPY' | 'CNY';
+    currency: 'EUR' | 'USD' | 'GBP' | 'JPY' | 'CNY';
     /**
      * Amount of the subscription in the invoice
      */
@@ -344,7 +344,7 @@ export type Invoice = {
     /**
      * The tier used for calculating the amount of the MAU
      */
-    readonly monthlyActiveUserTier: 'free' | 'basic' | 'pro' | 'enterprise';
+    monthlyActiveUserTier: 'free' | 'basic' | 'pro' | 'enterprise';
     /**
      * Discount percentage for the invoice
      */
@@ -352,7 +352,7 @@ export type Invoice = {
     /**
      * Status of the payment
      */
-    readonly status: 'open' | 'pending' | 'authorized' | 'paid' | 'canceled' | 'failed' | 'expired' | 'chargeback';
+    status: 'open' | 'pending' | 'authorized' | 'paid' | 'canceled' | 'failed' | 'expired' | 'chargeback';
     readonly startDate: string;
     readonly endDate: string;
     /**
