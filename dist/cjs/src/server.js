@@ -298,6 +298,9 @@ window.addEventListener("message", ({data}) => document.getElementById("centrala
             //Add affirmExistingSession boolean when given
             if (config === null || config === void 0 ? void 0 : config.affirmExistingSession)
                 authorizationUriParams.affirm = "1";
+            //Add additional data when given
+            if (config === null || config === void 0 ? void 0 : config.additionalData)
+                authorizationUriParams.additional_data = config.additionalData;
             //Set the code verifier to a random UUID and calculate the SHA256 hash as code challenge
             //Store the code verifier in the cookie and set the code challenge as URI param to the login page
             const codeVerifier = crypto.randomUUID();

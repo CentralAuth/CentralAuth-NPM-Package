@@ -106,6 +106,7 @@ export type LoginParams = {
     themeSettings?: ThemeSettings;
     embed?: boolean | null;
     affirmExistingSession?: boolean;
+    additionalData?: string;
 };
 export type DirectAuthenticationParams = {
     email: string;

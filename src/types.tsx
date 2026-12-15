@@ -121,6 +121,7 @@ export type LoginParams = {
   themeSettings?: ThemeSettings;
   embed?: boolean | null;
   affirmExistingSession?: boolean;
+  additionalData?: string;
 }
 
 //Type for the parameters of the direct authentication method
