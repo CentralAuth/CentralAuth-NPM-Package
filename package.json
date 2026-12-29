@@ -90,7 +90,7 @@
   "license": "MIT",
   "dependencies": {
     "@craftzdog/react-native-buffer": "^6.1.3",
-    "@hey-api/openapi-ts": "^0.90.10",
+    "@hey-api/openapi-ts": "^0.97.3",
     "axios": "^1.22.0",
     "axios-cache-interceptor": "^1.13.0",
     "jose": "^6.3.1",
